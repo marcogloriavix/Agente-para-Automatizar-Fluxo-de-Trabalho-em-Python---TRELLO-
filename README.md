@@ -1,6 +1,121 @@
 # Agente-para-Automatizar-Fluxo-de-Trabalho-em-Python---TRELLO-
 Criando um Agente para Automatizar um Fluxo de Trabalho em Python - TRELLO.  Agente que trabalha num sistema de verdade, o seu quadro do Trello, a partir de uma conversa. O repositório mostra funções Python em ferramentas de um agente.
 
+# 📋 Agente de Organização de Tarefas (Google ADK + Trello)
+
+Agente de Inteligência Artificial desenvolvido em Python utilizando o **Google Agent Development Kit (ADK)** e integrado à API do **Trello** (`py-trello`). O objetivo do assistente é ajudar no planejamento diário, registrando, consultando, movendo e removendo tarefas diretamente em um quadro Kanban por meio de conversa natural.
+
+---
+
+## 🚀 Funcionalidades e Ferramentas (`Tools`)
+
+O agente inicia a conversa contextualizando a data atual e guiando o usuário no registro das atividades do dia. Para isso, ele conta com as seguintes ferramentas registradas:
+
+| Ferramenta | Descrição |
+| :--- | :--- |
+| `get_temporal_context` | Obtém a data e hora atual do sistema (`DD/MM/AAAA HH:MM:SS`) para situar o planejamento diário. |
+| `criar_tarefa_trello` | Cria um novo card no Trello com título e descrição na lista desejada (padrão: `"A Fazer"`). |
+| `listar_tarefas_trello` | Lista todos os cards do quadro ou filtra as tarefas por uma coluna/status específico. |
+| `mover_tarefa_trello` | Atualiza o status de uma tarefa movendo o card entre listas (ex.: `"A Fazer"` → `"Em Andamento"` → `"Concluído"`). |
+| `remover_tarefa_trello` | Exclui definitivamente um card do quadro a partir do seu ID. |
+
+---
+
+## 🛠️ Pré-requisitos e Configuração do Trello
+
+Antes de executar o projeto, você precisará gerar suas credenciais de acesso à API do Trello:
+
+1. **Gerar API Key e Token:**
+   - Acesse o portal de [Power-Ups Admin do Trello](https://trello.com).
+   - Crie um novo Power-Up para habilitar o acesso de desenvolvedor.
+   - Na aba **API Key**, gere sua chave e copie o valor.
+   - Na mesma página, clique no link **Token**, autorize o acesso à sua conta e copie o token gerado.
+2. **Obter o ID do Quadro (`TRELLO_BOARD_ID`):**
+   - Abra o seu quadro no Trello pelo navegador.
+   - Adicione `.json` ao final da URL (ex.: `https://trello.com`).
+   - Copie o primeiro valor do campo `"id"` (código alfanumérico de 24 caracteres).
+3. **Preparar as Listas no Quadro:**
+   - Certifique-se de que o quadro possui as colunas padrão esperadas pelo fluxo: `A Fazer`, `Em Andamento` e `Concluído`.
+
+---
+
+## 💻 Instalação e Execução
+
+1. **Clone o repositório e acesse a pasta do projeto:**
+   ```bash
+   git clone <url-do-seu-repositorio>
+   cd <nome-da-pasta>
+   ```
+
+2. **Crie e ative um ambiente virtual (recomendado):**
+   ```bash
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # Linux/Mac:
+   source .venv/bin/activate
+   ```
+
+3. **Instale as dependências:**
+   ```bash
+   pip install google-adk py-trello python-dotenv
+   ```
+
+4. **Configure as variáveis de ambiente:**
+   Crie um arquivo `.env` na raiz do projeto (não versione este arquivo) e preencha com suas chaves:
+   ```env
+   GOOGLE_API_KEY=sua_chave_api_do_gemini
+   TRELLO_API_KEY=sua_api_key_do_trello
+   TRELLO_TOKEN=seu_token_do_trello
+   TRELLO_BOARD_ID=id_de_24_caracteres_do_quadro
+   ```
+
+5. **Execute o agente:**
+   - **Via interface Web (ADK Dev UI):**
+     ```bash
+     adk web
+     ```
+   - **Via terminal (CLI):**
+     ```bash
+     adk run
+     ```
+
+---
+
+## 🧪 Como Testar
+
+Após iniciar o agente (`adk web` ou `adk run`), siga o fluxo abaixo para validar a integração:
+
+1. **Saudação e Contexto Temporal:** Envie *"Oi"* e verifique se o agente responde informando a data/hora atual e perguntando quais são as tarefas do dia.
+2. **Criação de Cards:** Informe uma tarefa (ex.: *"Preciso revisar o relatório financeiro hoje"*). Confirme no Trello se o card foi criado na lista **A Fazer**.
+3. **Listagem:** Pergunte *"Quais tarefas eu tenho hoje?"* e valide se o agente retorna os cards existentes com seus respectivos IDs.
+4. **Atualização de Status:** Peça para mover a tarefa para **Em Andamento** ou **Concluído** e verifique a movimentação no quadro.
+5. **Remoção:** Solicite a exclusão de um card de teste e confirme se ele foi removido do Trello.
+
+---
+
+## ✨ Melhorias Implementadas
+
+- **Integração CRUD Completa via Tools:** Implementação das funções de criação, leitura, movimentação e exclusão de cards utilizando a biblioteca [py-trello](http://readthedocs.io "Source code for trello.card") com *type hints* e *docstrings* estruturadas para chamada autônoma pelo modelo.
+- **Simplificação da Autenticação:** Remoção da dependência do `TRELLO_SECRET_KEY` (necessário apenas para fluxos OAuth multiusuário), utilizando apenas `API_KEY` + `TOKEN` no `.env` para maior praticidade e segurança.
+
+
+## ✨🚀 Print das Telas do Aplicativo Funcionando 100%
+
+<img width="1789" height="758" alt="image" src="https://github.com/user-attachments/assets/4f57ac3e-0f6e-4a98-a1d2-17b7c5e915bf" />
+
+<img width="1100" height="712" alt="image" src="https://github.com/user-attachments/assets/b43d39f1-8292-484d-abd5-c5225860ef62" />
+
+<img width="1495" height="792" alt="image" src="https://github.com/user-attachments/assets/64d612bc-91d8-4d99-b08c-65864722ab57" />
+
+
+
+
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
+### CÓPIA DO README.ME, PARA CONFIGURAÇÃO DO PROJETO
+
 # Guia Completo: Registro e Autorização de App no Trello com Python
 
 Este guia orienta você no processo de registrar, autorizar e usar as APIs do Trello com Python.
