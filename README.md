@@ -102,12 +102,12 @@ Após iniciar o agente (`adk web` ou `adk run`), siga o fluxo abaixo para valida
 
 ## ✨🚀 Print das Telas do Aplicativo Funcionando 100%
 
-<img width="1789" height="758" alt="image" src="https://github.com/user-attachments/assets/4f57ac3e-0f6e-4a98-a1d2-17b7c5e915bf" />
-
+<img width="1341" height="754" alt="image" src="https://github.com/user-attachments/assets/964adcb3-9e78-43fc-868e-6c4166cb7dd5" />
+---
 <img width="1100" height="712" alt="image" src="https://github.com/user-attachments/assets/b43d39f1-8292-484d-abd5-c5225860ef62" />
-
+---
 <img width="1495" height="792" alt="image" src="https://github.com/user-attachments/assets/64d612bc-91d8-4d99-b08c-65864722ab57" />
-
+---
 
 
 
